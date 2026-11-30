@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar conta | Organizaê</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-brand-panel">
+        <div class="brand brand-light">
+          <span class="brand-mark">o.</span><span>organizaê</span>
+        </div>
+        <div class="brand-message">
+          <span class="eyebrow">UM NOVO JEITO DE SE ORGANIZAR</span>
+          <h1>Sua vida acadêmica<br /><em>em um só lugar.</em></h1>
+          <p>
+            Cadastre-se para centralizar tarefas, disciplinas e prazos em uma
+            experiência simples.
+          </p>
+        </div>
+        <div class="brand-footer">
+          Planeje melhor. Estude com tranquilidade.
+        </div>
+      </section>
+      <section class="auth-form-panel">
+        <div class="auth-form-wrap">
+          <div class="brand brand-dark mobile-brand">
+            <span class="brand-mark">o.</span><span>organizaê</span>
+          </div>
+          <span class="eyebrow accent">COMECE POR AQUI</span>
+          <h2>Crie sua conta</h2>
+          <p class="muted auth-intro">
+            Preencha seus dados para começar a organizar sua rotina.
+          </p>
+          <form id="register-form" class="form-stack">
+            <label for="register-name">Nome completo</label>
+            <input
+              id="register-name"
+              name="name"
+              type="text"
+              placeholder="Como podemos chamar você?"
+              autocomplete="name"
+              required
+              minlength="3"
+            />
+            <label for="register-email">E-mail</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              required
+            />
+            <div class="form-grid">
+              <div>
+                <label for="register-institution">Instituição</label
+                ><input
+                  id="register-institution"
+                  name="institution"
+                  type="text"
+                  placeholder="Ex.: UNIFIP"
+                />
+              </div>
+              <div>
+                <label for="register-course">Curso</label
+                ><input
+                  id="register-course"
+                  name="course"
+                  type="text"
+                  placeholder="Ex.: ADS"
+                />
+              </div>
+            </div>
+            <div class="label-row">
+              <label for="register-password">Senha</label
+              ><button
+                class="text-button"
+                type="button"
+                data-toggle-password="register-password"
+              >
+                Mostrar
+              </button>
+            </div>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              placeholder="Mínimo de 8 caracteres, com letras e números"
+              autocomplete="new-password"
+              required
+              minlength="8"
+            />
+            <div class="label-row">
+              <label for="register-confirm">Confirmar senha</label
+              ><button
+                class="text-button"
+                type="button"
+                data-toggle-password="register-confirm"
+              >
+                Mostrar
+              </button>
+            </div>
+            <input
+              id="register-confirm"
+              name="confirm"
+              type="password"
+              placeholder="Digite a senha novamente"
+              autocomplete="new-password"
+              required
+            />
+            <p
+              class="form-message"
+              id="register-message"
+              aria-live="polite"
+            ></p>
+            <button class="btn btn-primary btn-full" type="submit">
+              Criar minha conta <span>→</span>
+            </button>
+          </form>
+          <p class="auth-switch">
+            Já possui uma conta? <a href="index.html">Fazer login</a>
+          </p>
+          <p class="demo-note">
+            Protótipo acadêmico: não utilize senhas reais ou reutilizadas.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+  </body>
+</html>

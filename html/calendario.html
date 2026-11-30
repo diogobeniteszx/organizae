@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário | Organizaê</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="app-page">
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand brand-dark sidebar-brand" href="dashboard.html"
+          ><span class="brand-mark">o.</span><span>organizaê</span></a
+        >
+        <div class="side-caption">MENU PRINCIPAL</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"
+            ><span class="nav-icon">⌂</span>Visão geral</a
+          ><a class="nav-link" href="atividades.html"
+            ><span class="nav-icon">☷</span>Atividades</a
+          >
+          <a class="nav-link" href="disciplinas.html"
+            ><span class="nav-icon">▤</span>Disciplinas</a
+          ><a class="nav-link active" href="calendario.html"
+            ><span class="nav-icon">▦</span>Calendário</a
+          >
+        </nav>
+        <div class="side-bottom">
+          <div class="side-caption">CONTA</div>
+          <a class="nav-link" href="perfil.html"
+            ><span class="nav-icon">◎</span>Meu perfil</a
+          ><button class="nav-link logout-button" data-logout>
+            <span class="nav-icon">↪</span>Sair
+          </button>
+          <div class="sidebar-help">
+            <span class="help-dot"></span>
+            <div>
+              <strong>Um passo de cada vez</strong
+              ><small>Você está no controle da sua rotina.</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div class="breadcrumb">
+            Workspace <span>/</span> <strong>Calendário</strong>
+          </div>
+          <a class="user-chip" href="perfil.html"
+            ><span class="avatar" id="user-avatar">U</span
+            ><span id="top-user-name">Estudante</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <span class="eyebrow accent">VISUALIZE SEUS PRAZOS</span>
+              <h1>Calendário</h1>
+              <p class="muted">
+                Planeje sua semana e acompanhe as datas de entrega.
+              </p>
+            </div>
+            <a
+              class="btn btn-primary"
+              id="botao-nova-atividade-calendario"
+              href="atividades.html#nova"
+              >＋ Nova atividade</a
+            >
+          </section>
+          <section class="panel calendar-panel">
+            <div class="calendar-toolbar">
+              <div>
+                <h2 id="calendar-title">Mês</h2>
+                <p class="muted">
+                  Selecione um dia para consultar as atividades.
+                </p>
+              </div>
+              <div class="calendar-controls">
+                <button
+                  class="btn btn-outline btn-small"
+                  id="prev-month"
+                  aria-label="Mês anterior"
+                >
+                  ←</button
+                ><button class="btn btn-outline btn-small" id="today-month">
+                  Hoje</button
+                ><button
+                  class="btn btn-outline btn-small"
+                  id="next-month"
+                  aria-label="Próximo mês"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </section>
+          <section class="panel selected-day-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 id="selected-day-title">Atividades do dia</h2>
+                <p>Entregas e compromissos da data selecionada.</p>
+              </div>
+            </div>
+            <div id="selected-day-list" class="activity-list"></div>
+          </section>
+        </div>
+        <footer class="app-footer">
+          Organizaê <span>•</span> Projeto acadêmico de UX — UNIFIP 2026.2
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/calendar.js"></script>
+  </body>
+</html>

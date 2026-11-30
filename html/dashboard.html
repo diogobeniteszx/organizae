@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visão geral | Organizaê</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="app-page">
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand brand-dark sidebar-brand" href="dashboard.html"
+          ><span class="brand-mark">o.</span><span>organizaê</span></a
+        >
+        <div class="side-caption">MENU PRINCIPAL</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="dashboard.html"
+            ><span class="nav-icon">⌂</span>Visão geral</a
+          >
+          <a class="nav-link" href="atividades.html"
+            ><span class="nav-icon">☷</span>Atividades</a
+          >
+          <a class="nav-link" href="disciplinas.html"
+            ><span class="nav-icon">▤</span>Disciplinas</a
+          >
+          <a class="nav-link" href="calendario.html"
+            ><span class="nav-icon">▦</span>Calendário</a
+          >
+        </nav>
+        <div class="side-bottom">
+          <div class="side-caption">CONTA</div>
+          <a class="nav-link" href="perfil.html"
+            ><span class="nav-icon">◎</span>Meu perfil</a
+          >
+          <button class="nav-link logout-button" data-logout>
+            <span class="nav-icon">↪</span>Sair
+          </button>
+          <div class="sidebar-help">
+            <span class="help-dot"></span>
+            <div>
+              <strong>Um passo de cada vez</strong
+              ><small>Você está no controle da sua rotina.</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div class="breadcrumb">
+            Workspace <span>/</span> <strong>Visão geral</strong>
+          </div>
+          <a class="user-chip" href="perfil.html"
+            ><span class="avatar" id="user-avatar">U</span
+            ><span id="top-user-name">Estudante</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <span class="eyebrow accent" id="today-label"
+                >SEU RESUMO ACADÊMICO</span
+              >
+              <h1 id="welcome-title">Olá! Vamos organizar seu dia?</h1>
+              <p class="muted">
+                Aqui está um panorama da sua rotina acadêmica.
+              </p>
+            </div>
+            <a
+              class="btn btn-primary"
+              id="botao-nova-atividade-dashboard"
+              href="atividades.html#nova"
+              >＋ Nova atividade</a
+            >
+          </section>
+          <section class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Total de atividades</span
+                ><span class="stat-icon blue">☷</span>
+              </div>
+              <strong id="stat-total">0</strong
+              ><small>Atividades cadastradas</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Pendentes</span><span class="stat-icon amber">◷</span>
+              </div>
+              <strong id="stat-pending">0</strong
+              ><small>Aguardando conclusão</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Concluídas</span><span class="stat-icon green">✓</span>
+              </div>
+              <strong id="stat-done">0</strong
+              ><small>Você está avançando</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Próximas do prazo</span
+                ><span class="stat-icon coral">⚑</span>
+              </div>
+              <strong id="stat-soon">0</strong
+              ><small>Vencem nos próximos 7 dias</small>
+            </article>
+          </section>
+          <div class="dashboard-grid">
+            <section class="panel upcoming-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Próximas atividades</h2>
+                  <p>O que merece sua atenção nos próximos dias.</p>
+                </div>
+                <a class="subtle-link" href="atividades.html">Ver todas →</a>
+              </div>
+              <div id="upcoming-list" class="activity-list"></div>
+            </section>
+            <section class="panel progress-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Seu progresso</h2>
+                  <p>Acompanhe sua evolução.</p>
+                </div>
+              </div>
+              <div class="progress-ring-wrap">
+                <div class="progress-ring" id="progress-ring">
+                  <div>
+                    <strong id="progress-value">0%</strong
+                    ><small>concluído</small>
+                  </div>
+                </div>
+              </div>
+              <div class="progress-legend">
+                <span><i class="legend-dot done"></i>Concluídas</span
+                ><strong id="progress-done">0</strong
+                ><span><i class="legend-dot pending"></i>Pendentes</span
+                ><strong id="progress-pending">0</strong>
+              </div>
+              <a class="btn btn-outline btn-full" href="atividades.html"
+                >Gerenciar atividades</a
+              >
+            </section>
+          </div>
+          <section class="panel week-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Organização da semana</h2>
+                <p>Uma visão rápida dos próximos compromissos.</p>
+              </div>
+              <a class="subtle-link" href="calendario.html"
+                >Abrir calendário →</a
+              >
+            </div>
+            <div class="week-strip" id="week-strip"></div>
+          </section>
+        </div>
+        <footer class="app-footer">
+          Organizaê <span>•</span> Projeto acadêmico de UX — UNIFIP 2026.2
+        </footer>
+      </main>
+    </div>
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/dashboard.js"></script>
+  </body>
+</html>

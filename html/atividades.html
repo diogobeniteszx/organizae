@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividades | Organizaê</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="app-page">
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand brand-dark sidebar-brand" href="dashboard.html"
+          ><span class="brand-mark">o.</span><span>organizaê</span></a
+        >
+        <div class="side-caption">MENU PRINCIPAL</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"
+            ><span class="nav-icon">⌂</span>Visão geral</a
+          ><a class="nav-link active" href="atividades.html"
+            ><span class="nav-icon">☷</span>Atividades</a
+          >
+          <a class="nav-link" href="disciplinas.html"
+            ><span class="nav-icon">▤</span>Disciplinas</a
+          ><a class="nav-link" href="calendario.html"
+            ><span class="nav-icon">▦</span>Calendário</a
+          >
+        </nav>
+        <div class="side-bottom">
+          <div class="side-caption">CONTA</div>
+          <a class="nav-link" href="perfil.html"
+            ><span class="nav-icon">◎</span>Meu perfil</a
+          ><button class="nav-link logout-button" data-logout>
+            <span class="nav-icon">↪</span>Sair
+          </button>
+          <div class="sidebar-help">
+            <span class="help-dot"></span>
+            <div>
+              <strong>Um passo de cada vez</strong
+              ><small>Você está no controle da sua rotina.</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div class="breadcrumb">
+            Workspace <span>/</span> <strong>Atividades</strong>
+          </div>
+          <a class="user-chip" href="perfil.html"
+            ><span class="avatar" id="user-avatar">U</span
+            ><span id="top-user-name">Estudante</span
+            ><span class="chevron">⌄</span></a
+          >
+        </header>
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <span class="eyebrow accent">CENTRALIZE SUAS TAREFAS</span>
+              <h1>Atividades</h1>
+              <p class="muted">
+                Acompanhe, organize e priorize suas entregas acadêmicas.
+              </p>
+            </div>
+            <button class="btn btn-primary" id="open-activity-modal">
+              ＋ Nova atividade
+            </button>
+          </section>
+          <section class="toolbar panel">
+            <div class="search-box">
+              <span>⌕</span
+              ><input
+                type="search"
+                id="activity-search"
+                placeholder="Buscar atividade..."
+              />
+            </div>
+            <select id="filter-status" aria-label="Filtrar por situação">
+              <option value="all">Todas as situações</option>
+              <option value="pending">Pendentes</option>
+              <option value="done">Concluídas</option>
+              <option value="overdue">Atrasadas</option></select
+            ><select id="filter-subject" aria-label="Filtrar por disciplina">
+              <option value="all">Todas as disciplinas</option></select
+            ><select id="sort-activities" aria-label="Ordenar atividades">
+              <option value="date">Prazo mais próximo</option>
+              <option value="priority">Maior prioridade</option>
+              <option value="created">Mais recentes</option>
+            </select>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Suas atividades</h2>
+                <p id="activity-count">0 atividades encontradas</p>
+              </div>
+            </div>
+            <div id="activities-container" class="activity-table-wrap"></div>
+          </section>
+          <div class="modal-backdrop" id="activity-modal">
+            <section
+              class="modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="activity-modal-title"
+            >
+              <div class="modal-heading">
+                <div>
+                  <span class="eyebrow accent">REGISTRO ACADÊMICO</span>
+                  <h2 id="activity-modal-title">Nova atividade</h2>
+                </div>
+                <button
+                  class="icon-button"
+                  id="close-activity-modal"
+                  aria-label="Fechar"
+                >
+                  ×
+                </button>
+              </div>
+              <form id="activity-form" class="form-stack">
+                <input type="hidden" id="activity-id" /><label
+                  for="activity-title"
+                  >Título da atividade *</label
+                ><input
+                  id="activity-title"
+                  required
+                  maxlength="90"
+                  placeholder="Ex.: Sequência de Fibonacci"
+                /><label for="activity-description">Descrição</label
+                ><textarea
+                  id="activity-description"
+                  rows="3"
+                  placeholder="Adicione detalhes ou orientações..."
+                ></textarea>
+                <div class="form-grid">
+                  <div>
+                    <label for="activity-subject">Disciplina *</label
+                    ><select id="activity-subject" required></select>
+                  </div>
+                  <div>
+                    <label for="activity-date">Data de entrega *</label
+                    ><input id="activity-date" type="date" required />
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div>
+                    <label for="activity-priority">Prioridade</label
+                    ><select id="activity-priority">
+                      <option value="medium">Média</option>
+                      <option value="high">Alta</option>
+                      <option value="low">Baixa</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="activity-status">Situação</label
+                    ><select id="activity-status">
+                      <option value="pending">Pendente</option>
+                      <option value="done">Concluída</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="form-message" id="activity-message"></p>
+                <div class="modal-actions">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    id="cancel-activity"
+                  >
+                    Cancelar</button
+                  ><button type="submit" class="btn btn-primary">
+                    Salvar atividade
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+        <footer class="app-footer">
+          Organizaê <span>•</span> Projeto acadêmico de UX — UNIFIP 2026.2
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/activities.js"></script>
+  </body>
+</html>

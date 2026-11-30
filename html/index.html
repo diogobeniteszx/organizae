@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Organize suas atividades acadêmicas em um só lugar."
+    />
+    <title>Entrar | Organizaê</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-brand-panel">
+        <div class="brand brand-light">
+          <span class="brand-mark">o.</span><span>organizaê</span>
+        </div>
+        <div class="brand-message">
+          <span class="eyebrow">SUA ROTINA ACADÊMICA EM ORDEM</span>
+          <h1>Menos tempo procurando.<br /><em>Mais clareza para agir.</em></h1>
+          <p>
+            Reúna suas atividades, acompanhe prazos e descubra o que merece sua
+            atenção primeiro.
+          </p>
+        </div>
+        <div class="brand-footer">Organização acadêmica simplificada.</div>
+      </section>
+      <section class="auth-form-panel">
+        <div class="auth-form-wrap">
+          <div class="brand brand-dark mobile-brand">
+            <span class="brand-mark">o.</span><span>organizaê</span>
+          </div>
+          <span class="eyebrow accent">BEM-VINDO DE VOLTA</span>
+          <h2>Acesse sua conta</h2>
+          <p class="muted auth-intro">
+            Entre para continuar organizando sua jornada acadêmica.
+          </p>
+          <form id="login-form" class="form-stack">
+            <label for="login-email">E-mail</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              required
+            />
+            <div class="label-row">
+              <label for="login-password">Senha</label
+              ><button
+                class="text-button"
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Mostrar senha"
+              >
+                Mostrar
+              </button>
+            </div>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            />
+            <label class="check-line"
+              ><input type="checkbox" id="remember-me" />
+              <span>Manter sessão iniciada neste dispositivo</span></label
+            >
+            <p class="form-message" id="login-message" aria-live="polite"></p>
+            <button class="btn btn-primary btn-full" type="submit">
+              Entrar na plataforma <span>→</span>
+            </button>
+          </form>
+          <p class="auth-switch">
+            Ainda não tem uma conta? <a href="cadastro.html">Criar cadastro</a>
+          </p>
+          <p class="demo-note">
+            Protótipo acadêmico: os dados ficam armazenados neste navegador.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+  </body>
+</html>

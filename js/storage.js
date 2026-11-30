@@ -1,5 +1,3 @@
-/* Persistência local do protótipo acadêmico.
-   Em produção, autenticação e dados devem ser tratados por um backend seguro. */
 const Store = (() => {
   const KEYS = {
     users: "organizae_users",

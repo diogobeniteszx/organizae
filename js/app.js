@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const publicPages = ["index.html", "cadastro.html", ""];
+  const publicPages = ["cadastro.html"];
   const page = location.pathname.split("/").pop();
   const user = Store.currentUser();
   if (!user && !publicPages.includes(page)) {
-    location.href = "index.html";
+    location.href = "../index.html";
     return;
   }
   if (user) {
@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-logout]").forEach((btn) =>
     btn.addEventListener("click", () => {
       Store.clearSession();
-      location.href = "index.html";
+      location.href = "../index.html";
     }),
   );
   const toggle = document.querySelector("#menu-toggle"),

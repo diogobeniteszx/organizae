@@ -91,11 +91,11 @@ A organização dos arquivos está dividida em três pastas principais:
 ```text
 organizae/
 │
+├── index.html
 ├── css/
 │   └── styles.css
 │
 ├── html/
-│   ├── index.html
 │   ├── cadastro.html
 │   ├── dashboard.html
 │   ├── atividades.html
@@ -116,13 +116,18 @@ organizae/
 └── README.md
 ```
 
-### 4.1. Diretório `html/`
+### 4.1. Página inicial
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `index.html` | Tela de login e ponto de entrada do GitHub Pages |
+
+### 4.2. Diretório `html/`
 
 Contém as páginas da aplicação:
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `index.html` | Tela de login |
 | `cadastro.html` | Cadastro de usuário |
 | `dashboard.html` | Painel inicial e indicadores |
 | `atividades.html` | Gerenciamento de atividades |
@@ -130,13 +135,13 @@ Contém as páginas da aplicação:
 | `calendario.html` | Calendário acadêmico |
 | `perfil.html` | Informações e dados do usuário |
 
-### 4.2. Diretório `css/`
+### 4.3. Diretório `css/`
 
 | Arquivo | Responsabilidade |
 |---|---|
 | `styles.css` | Estilos globais, identidade visual, componentes, telas e regras responsivas |
 
-### 4.3. Diretório `js/`
+### 4.4. Diretório `js/`
 
 | Arquivo | Responsabilidade |
 |---|---|
@@ -163,12 +168,12 @@ Contém as páginas da aplicação:
 1. Baixe e extraia a pasta do projeto.
 2. Abra a pasta `organizae` no Visual Studio Code.
 3. Instale a extensão Live Server, caso ainda não esteja instalada.
-4. Na pasta `html`, localize o arquivo `index.html`.
+4. Na raiz do projeto, localize o arquivo `index.html`.
 5. Clique com o botão direito sobre o arquivo e selecione **Open with Live Server**.
 6. O navegador abrirá a tela de login.
 7. Acesse a opção de cadastro para criar uma conta e, em seguida, utilize o sistema.
 
-**Página inicial:** `html/index.html`
+**Página inicial:** `index.html`
 
 Como o projeto não possui etapa de compilação, não é necessário executar comandos de instalação ou inicialização pelo terminal.
 
@@ -245,7 +250,7 @@ Para uma futura evolução para produção, recomenda-se implementar uma API e u
 
 Para facilitar a manutenção, recomenda-se preservar a separação de responsabilidades já adotada:
 
-- Alterações de estrutura e conteúdo das páginas devem ser feitas em `html/`.
+- Alterações da tela de login devem ser feitas no `index.html`; as demais páginas ficam em `html/`.
 - Alterações visuais e de responsividade devem ser feitas em `css/styles.css`.
 - Regras de interação e funcionalidades devem permanecer nos arquivos correspondentes de `js/`.
 - Operações de persistência devem ser centralizadas em `js/storage.js`.

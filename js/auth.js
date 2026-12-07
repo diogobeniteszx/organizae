@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         userId: user.id,
         remember: $("#remember-me").checked,
       });
-      window.location.assign("dashboard.html");
+      window.location.assign("html/dashboard.html");
     });
   }
 
